@@ -1,0 +1,79 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <!-- Annex D palette. Colors first (reusable in opacity-based effects), then brushes. -->
+    <Color x:Key="RailColor">#0E1B33</Color>
+    <Color x:Key="RailLineColor">#22324F</Color>
+    <Color x:Key="RailHoverColor">#172A49</Color>
+    <Color x:Key="RailActiveColor">#1D3A66</Color>
+    <Color x:Key="RailMutedColor">#8DA3C4</Color>
+
+    <Color x:Key="BrandColor">#2D6CDF</Color>
+    <Color x:Key="Brand2Color">#1B4FB0</Color>
+
+    <Color x:Key="SurfaceColor">#F4F6F9</Color>
+    <Color x:Key="PanelColor">#FFFFFF</Color>
+    <Color x:Key="Panel2Color">#FAFBFC</Color>
+
+    <Color x:Key="InkColor">#171C26</Color>
+    <Color x:Key="MutedColor">#5C6675</Color>
+    <Color x:Key="Muted2Color">#8A93A2</Color>
+
+    <Color x:Key="LineColor">#E4E8EE</Color>
+    <Color x:Key="Line2Color">#EEF1F5</Color>
+
+    <Color x:Key="OkColor">#2E7D52</Color>
+    <Color x:Key="OkBgColor">#EAF4EE</Color>
+
+    <Color x:Key="WarnColor">#8A5E10</Color>
+    <Color x:Key="WarnBgColor">#FBF2DF</Color>
+    <Color x:Key="WarnLineColor">#EAD6A4</Color>
+
+    <Color x:Key="ErrColor">#D03A35</Color>
+    <Color x:Key="ErrBgColor">#FCEBEA</Color>
+    <Color x:Key="ErrLineColor">#F1AEAB</Color>
+
+    <Color x:Key="CodeInkColor">#4B2EA6</Color>
+    <Color x:Key="CodeBgColor">#EFEBFB</Color>
+    <Color x:Key="CodeLineColor">#DACFF4</Color>
+
+    <Color x:Key="BrandFocusHaloColor">#242D6CDF</Color>
+
+    <SolidColorBrush x:Key="RailBrush" Color="{StaticResource RailColor}" />
+    <SolidColorBrush x:Key="RailLineBrush" Color="{StaticResource RailLineColor}" />
+    <SolidColorBrush x:Key="RailHoverBrush" Color="{StaticResource RailHoverColor}" />
+    <SolidColorBrush x:Key="RailActiveBrush" Color="{StaticResource RailActiveColor}" />
+    <SolidColorBrush x:Key="RailMutedBrush" Color="{StaticResource RailMutedColor}" />
+
+    <SolidColorBrush x:Key="BrandBrush" Color="{StaticResource BrandColor}" />
+    <SolidColorBrush x:Key="Brand2Brush" Color="{StaticResource Brand2Color}" />
+
+    <SolidColorBrush x:Key="SurfaceBrush" Color="{StaticResource SurfaceColor}" />
+    <SolidColorBrush x:Key="PanelBrush" Color="{StaticResource PanelColor}" />
+    <SolidColorBrush x:Key="Panel2Brush" Color="{StaticResource Panel2Color}" />
+
+    <SolidColorBrush x:Key="InkBrush" Color="{StaticResource InkColor}" />
+    <SolidColorBrush x:Key="MutedBrush" Color="{StaticResource MutedColor}" />
+    <SolidColorBrush x:Key="Muted2Brush" Color="{StaticResource Muted2Color}" />
+
+    <SolidColorBrush x:Key="LineBrush" Color="{StaticResource LineColor}" />
+    <SolidColorBrush x:Key="Line2Brush" Color="{StaticResource Line2Color}" />
+
+    <SolidColorBrush x:Key="OkBrush" Color="{StaticResource OkColor}" />
+    <SolidColorBrush x:Key="OkBgBrush" Color="{StaticResource OkBgColor}" />
+
+    <SolidColorBrush x:Key="WarnBrush" Color="{StaticResource WarnColor}" />
+    <SolidColorBrush x:Key="WarnBgBrush" Color="{StaticResource WarnBgColor}" />
+    <SolidColorBrush x:Key="WarnLineBrush" Color="{StaticResource WarnLineColor}" />
+
+    <SolidColorBrush x:Key="ErrBrush" Color="{StaticResource ErrColor}" />
+    <SolidColorBrush x:Key="ErrBgBrush" Color="{StaticResource ErrBgColor}" />
+    <SolidColorBrush x:Key="ErrLineBrush" Color="{StaticResource ErrLineColor}" />
+
+    <SolidColorBrush x:Key="CodeInkBrush" Color="{StaticResource CodeInkColor}" />
+    <SolidColorBrush x:Key="CodeBgBrush" Color="{StaticResource CodeBgColor}" />
+    <SolidColorBrush x:Key="CodeLineBrush" Color="{StaticResource CodeLineColor}" />
+
+    <SolidColorBrush x:Key="BrandFocusHaloBrush" Color="{StaticResource BrandFocusHaloColor}" />
+
+</ResourceDictionary>

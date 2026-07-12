@@ -1,0 +1,27 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:system="clr-namespace:System;assembly=mscorlib">
+
+    <!--
+      Embedded IBM Plex Sans / Mono (OFL-1.1, Resources/Fonts/*.ttf, build action "Resource").
+      Pointing the pack URI at the *folder* lets WPF pick the right weight variant per request
+      from all files in it; the "#Family Name" suffix must match the name baked into the TTFs.
+      Segoe UI / Consolas are the documented fallbacks if font loading ever fails.
+    -->
+    <FontFamily x:Key="PlexSansFamily">pack://application:,,,/Resources/Fonts/#IBM Plex Sans, Segoe UI</FontFamily>
+    <FontFamily x:Key="PlexMonoFamily">pack://application:,,,/Resources/Fonts/#IBM Plex Mono, Consolas</FontFamily>
+
+    <!-- Annex D type scale -->
+    <system:Double x:Key="FontSizeBlockTitle">18</system:Double>
+    <system:Double x:Key="FontSizeCardTitle">14</system:Double>
+    <system:Double x:Key="FontSizeFieldLabel">13.5</system:Double>
+    <system:Double x:Key="FontSizeBody">14</system:Double>
+    <system:Double x:Key="FontSizeHint">11.5</system:Double>
+    <system:Double x:Key="FontSizeRefChip">11</system:Double>
+
+    <FontWeight x:Key="WeightBody">Normal</FontWeight>
+    <FontWeight x:Key="WeightLabel">Medium</FontWeight>
+    <FontWeight x:Key="WeightTitle">SemiBold</FontWeight>
+    <FontWeight x:Key="WeightAccent">Bold</FontWeight>
+
+</ResourceDictionary>

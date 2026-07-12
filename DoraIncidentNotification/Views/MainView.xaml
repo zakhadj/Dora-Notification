@@ -1,0 +1,399 @@
+<UserControl x:Class="DoraIncidentNotification.Views.MainView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="clr-namespace:DoraIncidentNotification.ViewModels"
+             mc:Ignorable="d" d:DesignWidth="1360" d:DesignHeight="820">
+
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="268" />
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="6" />
+            <ColumnDefinition x:Name="AsideColumn" Width="340" MinWidth="280" MaxWidth="460" />
+        </Grid.ColumnDefinitions>
+
+        <!-- ===================== Left rail ===================== -->
+        <Border Grid.Column="0" Background="{StaticResource RailBrush}" BorderBrush="#0A1428" BorderThickness="0,0,1,0">
+            <DockPanel>
+                <StackPanel DockPanel.Dock="Top" Margin="16,16,16,14">
+                    <StackPanel Orientation="Horizontal">
+                        <Image Source="pack://application:,,,/Resources/AppIcon.png" Width="30" Height="30" />
+                        <StackPanel Margin="10,0,0,0" VerticalAlignment="Center">
+                            <TextBlock Text="DORA Notification" FontWeight="SemiBold" FontSize="14" Foreground="White" />
+                            <TextBlock Text="{Binding FinancialEntityCode}" FontSize="11" Foreground="{StaticResource RailMutedBrush}" />
+                        </StackPanel>
+                    </StackPanel>
+                </StackPanel>
+                <Border DockPanel.Dock="Top" BorderBrush="{StaticResource RailLineBrush}" BorderThickness="0,1,0,1" Padding="16,14">
+                    <StackPanel>
+                        <TextBlock Text="CYCLE DE DÉCLARATION" FontSize="10.5" Foreground="{StaticResource RailMutedBrush}" Margin="0,0,0,10" />
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <StackPanel Grid.Column="0" HorizontalAlignment="Center">
+                                <Border Width="22" Height="22" CornerRadius="11" HorizontalAlignment="Center"
+                                        Background="{Binding CurrentSubmissionType, Converter={StaticResource StepDotBackgroundConverter}, ConverterParameter=0}">
+                                    <TextBlock Text="1" FontSize="11" FontWeight="SemiBold" HorizontalAlignment="Center" VerticalAlignment="Center"
+                                               Foreground="{Binding CurrentSubmissionType, Converter={StaticResource StepTextBrushConverter}, ConverterParameter=0}" />
+                                </Border>
+                                <TextBlock Text="Initiale" FontSize="10.5" Margin="0,5,0,0" HorizontalAlignment="Center"
+                                           Foreground="{Binding CurrentSubmissionType, Converter={StaticResource StepTextBrushConverter}, ConverterParameter=0}" />
+                            </StackPanel>
+                            <StackPanel Grid.Column="1" HorizontalAlignment="Center">
+                                <Border Width="22" Height="22" CornerRadius="11" HorizontalAlignment="Center"
+                                        Background="{Binding CurrentSubmissionType, Converter={StaticResource StepDotBackgroundConverter}, ConverterParameter=1}">
+                                    <TextBlock Text="2" FontSize="11" FontWeight="SemiBold" HorizontalAlignment="Center" VerticalAlignment="Center"
+                                               Foreground="{Binding CurrentSubmissionType, Converter={StaticResource StepTextBrushConverter}, ConverterParameter=1}" />
+                                </Border>
+                                <TextBlock Text="Intermédiaire" FontSize="10.5" Margin="0,5,0,0" HorizontalAlignment="Center"
+                                           Foreground="{Binding CurrentSubmissionType, Converter={StaticResource StepTextBrushConverter}, ConverterParameter=1}" />
+                            </StackPanel>
+                            <StackPanel Grid.Column="2" HorizontalAlignment="Center">
+                                <Border Width="22" Height="22" CornerRadius="11" HorizontalAlignment="Center"
+                                        Background="{Binding CurrentSubmissionType, Converter={StaticResource StepDotBackgroundConverter}, ConverterParameter=2}">
+                                    <TextBlock Text="3" FontSize="11" FontWeight="SemiBold" HorizontalAlignment="Center" VerticalAlignment="Center"
+                                               Foreground="{Binding CurrentSubmissionType, Converter={StaticResource StepTextBrushConverter}, ConverterParameter=2}" />
+                                </Border>
+                                <TextBlock Text="Final" FontSize="10.5" Margin="0,5,0,0" HorizontalAlignment="Center"
+                                           Foreground="{Binding CurrentSubmissionType, Converter={StaticResource StepTextBrushConverter}, ConverterParameter=2}" />
+                            </StackPanel>
+                        </Grid>
+                    </StackPanel>
+                </Border>
+
+                <ScrollViewer DockPanel.Dock="Bottom" VerticalScrollBarVisibility="Auto" Padding="10,8,10,20">
+                    <StackPanel>
+                        <StackPanel.Resources>
+                            <Style x:Key="NavBlockHeaderStyle" TargetType="TextBlock">
+                                <Setter Property="FontSize" Value="11" />
+                                <Setter Property="FontWeight" Value="SemiBold" />
+                                <Setter Property="Foreground" Value="{StaticResource RailMutedBrush}" />
+                            </Style>
+                            <Style x:Key="NavChipStyle" TargetType="Border">
+                                <Setter Property="Background" Value="#292D6CDF" />
+                                <Setter Property="CornerRadius" Value="5" />
+                                <Setter Property="Padding" Value="6,1" />
+                            </Style>
+                            <Style x:Key="NavItemButtonStyle" TargetType="Button">
+                                <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+                                <Setter Property="Margin" Value="0,1" />
+                                <Setter Property="Cursor" Value="Hand" />
+                                <Setter Property="Template">
+                                    <Setter.Value>
+                                        <ControlTemplate TargetType="Button">
+                                            <Border x:Name="Bd" CornerRadius="7" Padding="9,7" Background="Transparent">
+                                                <ContentPresenter />
+                                            </Border>
+                                            <ControlTemplate.Triggers>
+                                                <Trigger Property="IsMouseOver" Value="True">
+                                                    <Setter TargetName="Bd" Property="Background" Value="{StaticResource RailHoverBrush}" />
+                                                </Trigger>
+                                            </ControlTemplate.Triggers>
+                                        </ControlTemplate>
+                                    </Setter.Value>
+                                </Setter>
+                            </Style>
+                            <Style x:Key="NavItemTextStyle" TargetType="TextBlock">
+                                <Setter Property="FontSize" Value="13" />
+                                <Setter Property="Foreground" Value="#B7C6E0" />
+                            </Style>
+                            <Style x:Key="NavTickStyle" TargetType="Ellipse">
+                                <Setter Property="Width" Value="14" />
+                                <Setter Property="Height" Value="14" />
+                                <Setter Property="Stroke" Value="#3A517A" />
+                                <Setter Property="StrokeThickness" Value="1.5" />
+                                <Setter Property="Fill" Value="Transparent" />
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding IsComplete}" Value="True">
+                                        <Setter Property="Fill" Value="{StaticResource OkBrush}" />
+                                        <Setter Property="Stroke" Value="{StaticResource OkBrush}" />
+                                    </DataTrigger>
+                                    <DataTrigger Binding="{Binding HasError}" Value="True">
+                                        <Setter Property="Fill" Value="#2ED03A35" />
+                                        <Setter Property="Stroke" Value="{StaticResource ErrBrush}" />
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                            <DataTemplate x:Key="NavItemTemplate">
+                                <Button Style="{StaticResource NavItemButtonStyle}" Click="OnNavItemClick">
+                                    <DockPanel>
+                                        <Ellipse Style="{StaticResource NavTickStyle}" DockPanel.Dock="Left" VerticalAlignment="Center" Margin="0,0,9,0" />
+                                        <TextBlock Style="{StaticResource NavItemTextStyle}" Text="{Binding Definition.TitleFr}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
+                                    </DockPanel>
+                                </Button>
+                            </DataTemplate>
+                        </StackPanel.Resources>
+
+                        <StackPanel Margin="0,10,0,0">
+                            <DockPanel Margin="8,0,8,6">
+                                <Border Style="{StaticResource NavChipStyle}" DockPanel.Dock="Left"><TextBlock Text="1." FontSize="10.5" FontWeight="SemiBold" Foreground="#9CC0FF" /></Border>
+                                <TextBlock Style="{StaticResource NavBlockHeaderStyle}" Text="INFORMATIONS GÉNÉRALES" Margin="8,0,0,0" />
+                            </DockPanel>
+                            <ItemsControl ItemsSource="{Binding GeneralSections}" ItemTemplate="{StaticResource NavItemTemplate}" />
+                        </StackPanel>
+
+                        <StackPanel Margin="0,12,0,0">
+                            <DockPanel Margin="8,0,8,6">
+                                <Border Style="{StaticResource NavChipStyle}" DockPanel.Dock="Left"><TextBlock Text="2." FontSize="10.5" FontWeight="SemiBold" Foreground="#9CC0FF" /></Border>
+                                <TextBlock Style="{StaticResource NavBlockHeaderStyle}" Text="NOTIFICATION INITIALE" Margin="8,0,0,0" />
+                            </DockPanel>
+                            <ItemsControl ItemsSource="{Binding InitialSections}" ItemTemplate="{StaticResource NavItemTemplate}" />
+                        </StackPanel>
+
+                        <StackPanel Margin="0,12,0,0" Opacity="{Binding IsIntermediateBlockActive, Converter={StaticResource LockOpacityConverter}}">
+                            <DockPanel Margin="8,0,8,6">
+                                <Border Style="{StaticResource NavChipStyle}" DockPanel.Dock="Left"><TextBlock Text="3." FontSize="10.5" FontWeight="SemiBold" Foreground="#9CC0FF" /></Border>
+                                <TextBlock Style="{StaticResource NavBlockHeaderStyle}" Text="RAPPORT INTERMÉDIAIRE" Margin="8,0,0,0" />
+                                <TextBlock Text="&#128274;" FontSize="10" Foreground="#5D7196" Margin="6,0,0,0"
+                                           Visibility="{Binding IsIntermediateBlockActive, Converter={StaticResource InverseBoolToVisibilityConverter}}" />
+                            </DockPanel>
+                            <ItemsControl ItemsSource="{Binding IntermediateSections}" ItemTemplate="{StaticResource NavItemTemplate}"
+                                          IsHitTestVisible="{Binding IsIntermediateBlockActive}" />
+                        </StackPanel>
+
+                        <StackPanel Margin="0,12,0,0" Opacity="{Binding IsFinalBlockActive, Converter={StaticResource LockOpacityConverter}}">
+                            <DockPanel Margin="8,0,8,6">
+                                <Border Style="{StaticResource NavChipStyle}" DockPanel.Dock="Left"><TextBlock Text="4." FontSize="10.5" FontWeight="SemiBold" Foreground="#9CC0FF" /></Border>
+                                <TextBlock Style="{StaticResource NavBlockHeaderStyle}" Text="RAPPORT FINAL" Margin="8,0,0,0" />
+                                <TextBlock Text="&#128274;" FontSize="10" Foreground="#5D7196" Margin="6,0,0,0"
+                                           Visibility="{Binding IsFinalBlockActive, Converter={StaticResource InverseBoolToVisibilityConverter}}" />
+                            </DockPanel>
+                            <ItemsControl ItemsSource="{Binding FinalSections}" ItemTemplate="{StaticResource NavItemTemplate}"
+                                          IsHitTestVisible="{Binding IsFinalBlockActive}" />
+                        </StackPanel>
+                    </StackPanel>
+                </ScrollViewer>
+            </DockPanel>
+        </Border>
+
+        <!-- ===================== Center workspace ===================== -->
+        <Grid Grid.Column="1" Background="{StaticResource SurfaceBrush}">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+
+            <!-- Topbar: breadcrumb + segmented type selector -->
+            <Border Grid.Row="0" Background="{StaticResource PanelBrush}" BorderBrush="{StaticResource LineBrush}" BorderThickness="0,0,0,1" Padding="26,10">
+                <DockPanel>
+                    <Border DockPanel.Dock="Right" Background="{StaticResource SurfaceBrush}" BorderBrush="{StaticResource LineBrush}" BorderThickness="1" CornerRadius="8" Padding="3">
+                        <StackPanel Orientation="Horizontal">
+                            <RadioButton Style="{StaticResource SegmentButtonStyle}" Content="Initiale" GroupName="SubmissionType"
+                                         IsChecked="{Binding CurrentSubmissionType, Converter={StaticResource SubmissionTypeEqualsConverter}, ConverterParameter=Initial}" />
+                            <RadioButton Style="{StaticResource SegmentButtonStyle}" Content="Intermédiaire" GroupName="SubmissionType"
+                                         IsChecked="{Binding CurrentSubmissionType, Converter={StaticResource SubmissionTypeEqualsConverter}, ConverterParameter=Intermediate}" />
+                            <RadioButton Style="{StaticResource SegmentButtonStyle}" Content="Final" GroupName="SubmissionType"
+                                         IsChecked="{Binding CurrentSubmissionType, Converter={StaticResource SubmissionTypeEqualsConverter}, ConverterParameter=Final}" />
+                            <RadioButton Style="{StaticResource SegmentButtonStyle}" Content="Reclassé non-majeur" GroupName="SubmissionType"
+                                         IsChecked="{Binding CurrentSubmissionType, Converter={StaticResource SubmissionTypeEqualsConverter}, ConverterParameter=Reclassified}" />
+                        </StackPanel>
+                    </Border>
+                    <TextBlock VerticalAlignment="Center" FontFamily="{StaticResource PlexMonoFamily}" FontSize="12" Foreground="{StaticResource Muted2Brush}">
+                        <Run Text="Type de soumission " />
+                        <Run Text="{Binding SubmissionTypeLabel, Mode=OneWay}" FontWeight="SemiBold" Foreground="{StaticResource InkBrush}" />
+                    </TextBlock>
+                </DockPanel>
+            </Border>
+
+            <!-- Summary pills + search at far right -->
+            <Border Grid.Row="1" Background="{StaticResource Panel2Brush}" BorderBrush="{StaticResource LineBrush}" BorderThickness="0,0,0,1" Padding="26,9">
+                <DockPanel>
+                    <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                        <TextBlock Text="Recherche" VerticalAlignment="Center" FontSize="12"
+                                   Foreground="{StaticResource Muted2Brush}" Margin="0,0,8,0" />
+                        <Grid Width="240">
+                            <TextBox x:Name="SearchTextBox"
+                                     Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}"
+                                     FontSize="12" Padding="6,3,22,3"
+                                     BorderBrush="{StaticResource LineBrush}" BorderThickness="1"
+                                     Background="White" VerticalContentAlignment="Center" />
+                            <Button HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,5,0"
+                                    Padding="2,1" Cursor="Hand"
+                                    Background="Transparent" BorderThickness="0"
+                                    FontSize="11" Foreground="{StaticResource MutedBrush}"
+                                    Command="{Binding ClearSearchCommand}"
+                                    Visibility="{Binding SearchText, Converter={StaticResource NotEmptyToVisibilityConverter}}"
+                                    Content="✕" />
+                        </Grid>
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                        <Border Style="{StaticResource PillBorderStyle}" Background="{StaticResource ErrBgBrush}"
+                                Cursor="Hand" MouseLeftButtonUp="OnErrorPillClick"
+                                Visibility="{Binding RemainingRequiredCount, Converter={StaticResource CountToVisibilityConverter}}">
+                            <TextBlock Style="{StaticResource PillTextStyle}" Foreground="{StaticResource ErrBrush}">
+                                <Run Text="{Binding RemainingRequiredCount}" FontWeight="Bold" />
+                                <Run Text=" champ(s) à corriger" />
+                            </TextBlock>
+                        </Border>
+                        <Border Margin="8,0,0,0" CornerRadius="20" Padding="10,3" Cursor="Hand" MouseLeftButtonUp="OnMajeurPillClick"
+                                Background="{Binding Majeur.IsConfirmed, Converter={StaticResource MajeurBackgroundConverter}}">
+                            <TextBlock Text="{Binding Majeur.StatusLabel}" Style="{StaticResource PillTextStyle}"
+                                       Foreground="{Binding Majeur.IsConfirmed, Converter={StaticResource MajeurTextConverter}}" />
+                        </Border>
+                        <TextBlock Text="Filtre de recherche appliqué" VerticalAlignment="Center"
+                                   FontSize="12" Foreground="#D03A35" FontStyle="Italic" Margin="14,0,0,0"
+                                   Visibility="{Binding SearchText, Converter={StaticResource NotEmptyToVisibilityConverter}}" />
+                    </StackPanel>
+                </DockPanel>
+            </Border>
+
+            <!-- Scrollable canvas -->
+            <ScrollViewer Grid.Row="2" Padding="26">
+                <StackPanel MaxWidth="760" HorizontalAlignment="Stretch">
+
+                    <!-- ===================== Regulatory deadline compliance (UE 2025/302) ===================== -->
+                    <Border Style="{StaticResource CardBorderStyle}" Margin="0,0,0,16">
+                        <StackPanel>
+                            <Border Style="{StaticResource CardHeaderBorderStyle}">
+                                <TextBlock Style="{StaticResource CardTitleStyle}" Text="Conformité aux délais réglementaires (UE 2025/302)" />
+                            </Border>
+                            <ItemsControl ItemsSource="{Binding ComplianceDeadlines}" Margin="18,6,18,12">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <Border BorderBrush="{StaticResource Line2Brush}" BorderThickness="0,0,0,1" Padding="0,9">
+                                            <DockPanel>
+                                                <Border DockPanel.Dock="Left" Width="9" Height="9" CornerRadius="5" Margin="0,2,10,0" VerticalAlignment="Top">
+                                                    <Border.Style>
+                                                        <Style TargetType="Border">
+                                                            <Setter Property="Background" Value="{StaticResource Line2Brush}" />
+                                                            <Style.Triggers>
+                                                                <DataTrigger Binding="{Binding IsAvailable}" Value="True">
+                                                                    <Setter Property="Background" Value="{StaticResource OkBrush}" />
+                                                                </DataTrigger>
+                                                                <DataTrigger Binding="{Binding IsOverdue}" Value="True">
+                                                                    <Setter Property="Background" Value="{StaticResource ErrBrush}" />
+                                                                </DataTrigger>
+                                                            </Style.Triggers>
+                                                        </Style>
+                                                    </Border.Style>
+                                                </Border>
+                                                <StackPanel>
+                                                    <TextBlock Style="{StaticResource FieldLabelStyle}" Text="{Binding Label}" />
+                                                    <TextBlock FontSize="12" Foreground="{StaticResource MutedBrush}" TextWrapping="Wrap" Margin="0,2,0,0">
+                                                        <TextBlock.Style>
+                                                            <Style TargetType="TextBlock">
+                                                                <Setter Property="Text" Value="{Binding DisplayText}" />
+                                                                <Style.Triggers>
+                                                                    <DataTrigger Binding="{Binding IsOverdue}" Value="True">
+                                                                        <Setter Property="Foreground" Value="{StaticResource ErrBrush}" />
+                                                                    </DataTrigger>
+                                                                </Style.Triggers>
+                                                            </Style>
+                                                        </TextBlock.Style>
+                                                    </TextBlock>
+                                                </StackPanel>
+                                            </DockPanel>
+                                        </Border>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </StackPanel>
+                    </Border>
+
+                    <ItemsControl x:Name="SectionsItemsControl" ItemsSource="{Binding VisibleSections}"
+                                  ItemTemplateSelector="{StaticResource SectionTemplateSelector}" />
+                </StackPanel>
+            </ScrollViewer>
+
+            <!-- Footer actions -->
+            <Border Grid.Row="3" Background="#EBFFFFFF" BorderBrush="{StaticResource LineBrush}" BorderThickness="0,1,0,0" Padding="26,14">
+                <DockPanel LastChildFill="False">
+                    <TextBlock DockPanel.Dock="Left" VerticalAlignment="Center" FontSize="12" Foreground="{StaticResource MutedBrush}">
+                        <Run Text="{Binding RemainingRequiredCount}" />
+                        <Run Text=" champ(s) obligatoire(s) restant(s)" />
+                    </TextBlock>
+                    <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                        <Button Style="{StaticResource ButtonOutlineStyle}" Content="Générer le PDF" Margin="0,0,10,0" Click="OnGeneratePdfClick" />
+                        <Button Style="{StaticResource ButtonOutlineStyle}" Content="Générer le XLSX pour l'AMF" Margin="0,0,10,0" Click="OnGenerateXlsxClick" />
+                        <Button Style="{StaticResource ButtonSolidStyle}" Content="Générer le JSON pour l'ACPR" Click="OnGenerateJsonClick" />
+                    </StackPanel>
+                </DockPanel>
+            </Border>
+        </Grid>
+
+        <!-- ===================== Splitter ===================== -->
+        <GridSplitter Grid.Column="2" Width="6" HorizontalAlignment="Stretch" VerticalAlignment="Stretch"
+                       Background="{StaticResource LineBrush}" ResizeDirection="Columns" ShowsPreview="False">
+            <GridSplitter.Style>
+                <Style TargetType="GridSplitter">
+                    <Setter Property="Cursor" Value="SizeWE" />
+                    <Style.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter Property="Background" Value="{StaticResource BrandBrush}" />
+                        </Trigger>
+                    </Style.Triggers>
+                </Style>
+            </GridSplitter.Style>
+        </GridSplitter>
+
+        <!-- ===================== Aside (contextual help) ===================== -->
+        <Border Grid.Column="3" Background="{StaticResource PanelBrush}" BorderBrush="{StaticResource LineBrush}" BorderThickness="1,0,0,0">
+            <DockPanel>
+                <Border DockPanel.Dock="Top" BorderBrush="{StaticResource LineBrush}" BorderThickness="0,0,0,1" Padding="20,14">
+                    <StackPanel Orientation="Horizontal">
+                        <Border Width="26" Height="26" CornerRadius="7" Background="{StaticResource CodeBgBrush}">
+                            <TextBlock Text="?" Foreground="{StaticResource CodeInkBrush}" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Border>
+                        <StackPanel Margin="9,0,0,0">
+                            <TextBlock Text="Aide contextuelle" FontSize="13.5" FontWeight="SemiBold" />
+                            <TextBlock Text="Clique sur un « ? » pour afficher l'explication" FontSize="11" Foreground="{StaticResource Muted2Brush}" />
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+                <ScrollViewer Padding="20">
+                    <Grid>
+                        <StackPanel Visibility="{Binding SelectedHelpField, Converter={StaticResource NullToVisibilityConverter}}">
+                            <TextBlock Text="Comment remplir ce dossier" FontWeight="SemiBold" FontSize="14" Margin="0,0,0,8" />
+                            <TextBlock TextWrapping="Wrap" FontSize="13" Foreground="{StaticResource MutedBrush}" LineHeight="21">
+                                Chaque champ porte sa référence officielle DORA. Clique sur le « ? » à droite d'un intitulé
+                                pour afficher ici l'explication réglementaire.
+                            </TextBlock>
+                        </StackPanel>
+                        <StackPanel Visibility="{Binding SelectedHelpField, Converter={StaticResource NotNullToVisibilityConverter}}">
+                            <Border Style="{StaticResource RefBadgeStyle}" HorizontalAlignment="Left" Padding="10,3" Margin="0,0,0,14">
+                                <TextBlock Style="{StaticResource RefBadgeTextStyle}" FontSize="15" Text="{Binding SelectedHelpField.Definition.Ref}" />
+                            </Border>
+                            <TextBlock Text="{Binding SelectedHelpField.Definition.Help.Title}" FontWeight="SemiBold" FontSize="15" TextWrapping="Wrap" Margin="0,0,0,14" />
+
+                            <TextBlock Text="ATTENDU" FontSize="11" FontWeight="SemiBold" Foreground="{StaticResource Muted2Brush}" Margin="0,0,0,7" />
+                            <TextBlock Text="{Binding SelectedHelpField.Definition.Help.Description}" FontSize="12.8" TextWrapping="Wrap"
+                                       Foreground="#3A4250" LineHeight="20" Margin="0,0,0,16" />
+
+                            <StackPanel Visibility="{Binding SelectedHelpField.EnumOptions.Count, Converter={StaticResource CountToVisibilityConverter}}" Margin="0,0,0,16">
+                                <TextBlock Text="VALEURS AUTORISÉES" FontSize="11" FontWeight="SemiBold" Foreground="{StaticResource Muted2Brush}" Margin="0,0,0,7" />
+                                <ItemsControl ItemsSource="{Binding SelectedHelpField.EnumOptions}">
+                                    <ItemsControl.ItemsPanel>
+                                        <ItemsPanelTemplate><WrapPanel /></ItemsPanelTemplate>
+                                    </ItemsControl.ItemsPanel>
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate>
+                                            <Border Style="{StaticResource SectionChipBorderStyle}" Margin="0,0,5,5">
+                                                <TextBlock FontFamily="{StaticResource PlexMonoFamily}" FontSize="11" Foreground="{StaticResource CodeInkBrush}" Text="{Binding}" />
+                                            </Border>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                            </StackPanel>
+
+                            <Border Background="{StaticResource WarnBgBrush}" BorderBrush="{StaticResource WarnLineBrush}" BorderThickness="1" CornerRadius="8" Padding="11,9"
+                                    Visibility="{Binding SelectedHelpField.Definition.Help.Note, Converter={StaticResource NotEmptyToVisibilityConverter}}" Margin="0,0,0,10">
+                                <TextBlock Text="{Binding SelectedHelpField.Definition.Help.Note}" FontSize="12" Foreground="{StaticResource WarnBrush}" TextWrapping="Wrap" LineHeight="18" />
+                            </Border>
+                            <Border Background="#EEF4FE" BorderBrush="#CFE0FB" BorderThickness="1" CornerRadius="8" Padding="11,9"
+                                    Visibility="{Binding SelectedHelpField.Definition.Help.InfoNote, Converter={StaticResource NotEmptyToVisibilityConverter}}">
+                                <TextBlock Text="{Binding SelectedHelpField.Definition.Help.InfoNote}" FontSize="12" Foreground="#1F4D99" TextWrapping="Wrap" LineHeight="18" />
+                            </Border>
+                        </StackPanel>
+                    </Grid>
+                </ScrollViewer>
+            </DockPanel>
+        </Border>
+    </Grid>
+</UserControl>

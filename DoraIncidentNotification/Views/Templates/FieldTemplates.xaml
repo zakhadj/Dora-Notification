@@ -1,0 +1,270 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:templates="clr-namespace:DoraIncidentNotification.Views.Templates"
+                    xmlns:vm="clr-namespace:DoraIncidentNotification.ViewModels"
+                    xmlns:data="clr-namespace:DoraIncidentNotification.Data">
+
+    <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="../../Resources/Styles/Colors.xaml" />
+        <ResourceDictionary Source="../../Resources/Styles/Typography.xaml" />
+        <ResourceDictionary Source="../../Resources/Styles/Converters.xaml" />
+        <ResourceDictionary Source="../../Resources/Styles/Controls.xaml" />
+    </ResourceDictionary.MergedDictionaries>
+
+    <DataTemplate x:Key="TwoDigitComboItemTemplate">
+        <TextBlock Text="{Binding StringFormat={}{0:D2}}" FontFamily="{StaticResource PlexMonoFamily}" />
+    </DataTemplate>
+
+    <templates:FieldEditorSelector x:Key="FieldEditorSelector" />
+
+    <!-- ===================== Editor-only templates (one per FieldType) ===================== -->
+
+    <DataTemplate x:Key="TextEditorTemplate">
+        <TextBox Style="{StaticResource CtrlTextBoxStyle}" Text="{Binding TextValue, UpdateSourceTrigger=PropertyChanged}" />
+    </DataTemplate>
+
+    <DataTemplate x:Key="TextAreaEditorTemplate">
+        <TextBox Style="{StaticResource CtrlTextAreaStyle}" Text="{Binding TextValue, UpdateSourceTrigger=PropertyChanged}" />
+    </DataTemplate>
+
+    <DataTemplate x:Key="DateTimeUtcEditorTemplate">
+        <StackPanel Orientation="Horizontal">
+            <DatePicker Style="{StaticResource CtrlDatePickerStyle}" SelectedDate="{Binding DateValue}" Margin="0,0,8,0" />
+            <ComboBox Style="{StaticResource CtrlComboBoxStyle}" ItemContainerStyle="{StaticResource CtrlComboBoxItemStyle}"
+                      ItemTemplate="{StaticResource TwoDigitComboItemTemplate}" Width="62" Margin="0,0,4,0"
+                      ItemsSource="{x:Static vm:FieldViewModel.HourOptions}" SelectedItem="{Binding HourValue}" />
+            <TextBlock Text=":" VerticalAlignment="Center" Margin="0,0,4,0" Foreground="{StaticResource MutedBrush}" />
+            <ComboBox Style="{StaticResource CtrlComboBoxStyle}" ItemContainerStyle="{StaticResource CtrlComboBoxItemStyle}"
+                      ItemTemplate="{StaticResource TwoDigitComboItemTemplate}" Width="62" Margin="0,0,4,0"
+                      ItemsSource="{x:Static vm:FieldViewModel.MinuteSecondOptions}" SelectedItem="{Binding MinuteValue}" />
+            <TextBlock Text=":" VerticalAlignment="Center" Margin="0,0,4,0" Foreground="{StaticResource MutedBrush}" />
+            <ComboBox Style="{StaticResource CtrlComboBoxStyle}" ItemContainerStyle="{StaticResource CtrlComboBoxItemStyle}"
+                      ItemTemplate="{StaticResource TwoDigitComboItemTemplate}" Width="62" Margin="0,0,8,0"
+                      ItemsSource="{x:Static vm:FieldViewModel.MinuteSecondOptions}" SelectedItem="{Binding SecondValue}" />
+            <TextBlock Text="UTC" VerticalAlignment="Center" FontSize="11.5" Foreground="{StaticResource MutedBrush}" />
+        </StackPanel>
+    </DataTemplate>
+
+    <DataTemplate x:Key="DurationEditorTemplate">
+        <StackPanel Orientation="Horizontal">
+            <ComboBox Style="{StaticResource CtrlComboBoxStyle}" ItemContainerStyle="{StaticResource CtrlComboBoxItemStyle}"
+                      Width="76" Margin="0,0,6,0"
+                      ItemsSource="{x:Static vm:FieldViewModel.DurationDayOptions}" SelectedItem="{Binding DurationDays}" />
+            <TextBlock Text="j" VerticalAlignment="Center" Margin="0,0,10,0" Foreground="{StaticResource MutedBrush}" />
+            <ComboBox Style="{StaticResource CtrlComboBoxStyle}" ItemContainerStyle="{StaticResource CtrlComboBoxItemStyle}"
+                      ItemTemplate="{StaticResource TwoDigitComboItemTemplate}" Width="62" Margin="0,0,4,0"
+                      ItemsSource="{x:Static vm:FieldViewModel.HourOptions}" SelectedItem="{Binding DurationHours}" />
+            <TextBlock Text=":" VerticalAlignment="Center" Margin="0,0,4,0" Foreground="{StaticResource MutedBrush}" />
+            <ComboBox Style="{StaticResource CtrlComboBoxStyle}" ItemContainerStyle="{StaticResource CtrlComboBoxItemStyle}"
+                      ItemTemplate="{StaticResource TwoDigitComboItemTemplate}" Width="62"
+                      ItemsSource="{x:Static vm:FieldViewModel.MinuteSecondOptions}" SelectedItem="{Binding DurationMinutes}" />
+        </StackPanel>
+    </DataTemplate>
+
+    <DataTemplate x:Key="IntegerEditorTemplate">
+        <TextBox Style="{StaticResource CtrlMonoTextBoxStyle}" MaxWidth="220"
+                 Text="{Binding TextValue, UpdateSourceTrigger=PropertyChanged}" />
+    </DataTemplate>
+
+    <DataTemplate x:Key="DecimalEditorTemplate">
+        <TextBox Style="{StaticResource CtrlMonoTextBoxStyle}" MaxWidth="220"
+                 Text="{Binding TextValue, UpdateSourceTrigger=PropertyChanged}" />
+    </DataTemplate>
+
+    <DataTemplate x:Key="PercentageEditorTemplate">
+        <TextBox Style="{StaticResource CtrlMonoTextBoxStyle}" MaxWidth="160"
+                 Text="{Binding TextValue, UpdateSourceTrigger=PropertyChanged}" />
+    </DataTemplate>
+
+    <DataTemplate x:Key="LeiEditorTemplate">
+        <TextBox Style="{StaticResource CtrlMonoTextBoxStyle}" MaxLength="20"
+                 Text="{Binding TextValue, UpdateSourceTrigger=PropertyChanged}" />
+    </DataTemplate>
+
+    <DataTemplate x:Key="PhoneEditorTemplate">
+        <StackPanel>
+            <Grid Margin="0,0,0,5">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="8" />
+                    <ColumnDefinition Width="180" />
+                    <ColumnDefinition Width="8" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <ComboBox Grid.Column="0" Style="{StaticResource CtrlComboBoxStyle}"
+                          ItemContainerStyle="{StaticResource CtrlComboBoxItemStyle}"
+                          ItemsSource="{x:Static data:PhoneCountryCatalog.All}"
+                          SelectedItem="{Binding SelectedPhoneCountry}"
+                          Width="90">
+                    <ComboBox.ItemTemplate>
+                        <DataTemplate>
+                            <TextBlock x:Name="txt" Text="{Binding DisplayLabel}" />
+                            <DataTemplate.Triggers>
+                                <DataTrigger Binding="{Binding RelativeSource={RelativeSource AncestorType={x:Type ComboBoxItem}}}" Value="{x:Null}">
+                                    <Setter TargetName="txt" Property="Text" Value="{Binding ShortLabel}" />
+                                </DataTrigger>
+                            </DataTemplate.Triggers>
+                        </DataTemplate>
+                    </ComboBox.ItemTemplate>
+                </ComboBox>
+                <TextBox Grid.Column="2" Style="{StaticResource CtrlMonoTextBoxStyle}"
+                         Text="{Binding PhoneLocalNumber, UpdateSourceTrigger=PropertyChanged}" />
+                <TextBlock Grid.Column="4" VerticalAlignment="Center" FontSize="11"
+                           Foreground="{StaticResource MutedBrush}"
+                           Text="{Binding PhoneExpectedLengthHint}" />
+            </Grid>
+        </StackPanel>
+    </DataTemplate>
+
+    <DataTemplate x:Key="InternalCodeEditorTemplate">
+        <TextBox Style="{StaticResource CtrlMonoTextBoxStyle}" Text="{Binding TextValue, UpdateSourceTrigger=PropertyChanged}" />
+    </DataTemplate>
+
+    <DataTemplate x:Key="EnumSingleEditorTemplate">
+        <ComboBox Style="{StaticResource CtrlComboBoxStyle}" ItemContainerStyle="{StaticResource CtrlComboBoxItemStyle}"
+                   ItemsSource="{Binding DisplayOptions}" SelectedItem="{Binding TextValue}" />
+    </DataTemplate>
+
+    <DataTemplate x:Key="EnumMultiEditorTemplate">
+        <ItemsControl ItemsSource="{Binding DisplayOptions}">
+            <ItemsControl.ItemsPanel>
+                <ItemsPanelTemplate>
+                    <WrapPanel ItemWidth="NaN" />
+                </ItemsPanelTemplate>
+            </ItemsControl.ItemsPanel>
+            <ItemsControl.ItemTemplate>
+                <DataTemplate>
+                    <ToggleButton Style="{StaticResource ChipMonoToggleStyle}" Content="{Binding Converter={StaticResource EnumDisplayLabelConverter}}" Margin="0,0,7,7"
+                                  Command="{Binding DataContext.ToggleSelectedValueCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
+                                  CommandParameter="{Binding}">
+                        <ToggleButton.IsChecked>
+                            <MultiBinding Converter="{StaticResource ChipMembershipConverter}" Mode="OneWay">
+                                <Binding Path="DataContext.SelectedValues" RelativeSource="{RelativeSource AncestorType=ItemsControl}" />
+                                <Binding />
+                            </MultiBinding>
+                        </ToggleButton.IsChecked>
+                    </ToggleButton>
+                </DataTemplate>
+            </ItemsControl.ItemTemplate>
+        </ItemsControl>
+    </DataTemplate>
+
+    <!-- 2.5 only: 2.5's own 7 values plus "cybersecurity-related" merged in from 3.23 (voie A), see FieldEditorSelector and MainViewModel.ClassificationCriterionOptions. -->
+    <DataTemplate x:Key="ClassificationCriterionEditorTemplate">
+        <ItemsControl ItemsSource="{Binding DataContext.ClassificationCriterionOptions, RelativeSource={RelativeSource AncestorType=UserControl}}">
+            <ItemsControl.ItemsPanel>
+                <ItemsPanelTemplate>
+                    <WrapPanel ItemWidth="NaN" />
+                </ItemsPanelTemplate>
+            </ItemsControl.ItemsPanel>
+            <ItemsControl.ItemTemplate>
+                <DataTemplate>
+                    <ToggleButton Style="{StaticResource ChipMonoToggleStyle}" Content="{Binding}" Margin="0,0,7,7"
+                                  Command="{Binding DataContext.ToggleClassificationCriterionCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                  CommandParameter="{Binding}">
+                        <ToggleButton.IsChecked>
+                            <MultiBinding Converter="{StaticResource ClassificationCriterionMembershipConverter}" Mode="OneWay">
+                                <Binding Path="DataContext.SelectedValues" RelativeSource="{RelativeSource AncestorType=ItemsControl}" />
+                                <Binding Path="DataContext.IncidentClassificationField.SelectedValues" RelativeSource="{RelativeSource AncestorType=UserControl}" />
+                                <Binding />
+                            </MultiBinding>
+                        </ToggleButton.IsChecked>
+                    </ToggleButton>
+                </DataTemplate>
+            </ItemsControl.ItemTemplate>
+        </ItemsControl>
+    </DataTemplate>
+
+    <DataTemplate x:Key="BoolEditorTemplate">
+        <StackPanel Orientation="Horizontal">
+            <RadioButton Style="{StaticResource TripletToggleStyle}" Content="Oui" GroupName="{Binding Definition.Ref}">
+                <RadioButton.IsChecked>
+                    <Binding Path="BoolValue" Converter="{StaticResource BoolValueEqualsConverter}" ConverterParameter="True" />
+                </RadioButton.IsChecked>
+            </RadioButton>
+            <RadioButton Style="{StaticResource TripletToggleStyle}" Content="Non" GroupName="{Binding Definition.Ref}">
+                <RadioButton.IsChecked>
+                    <Binding Path="BoolValue" Converter="{StaticResource BoolValueEqualsConverter}" ConverterParameter="False" />
+                </RadioButton.IsChecked>
+            </RadioButton>
+        </StackPanel>
+    </DataTemplate>
+
+    <DataTemplate x:Key="TriStateEditorTemplate">
+        <StackPanel Orientation="Horizontal">
+            <RadioButton Style="{StaticResource TripletToggleStyle}" Content="Oui" GroupName="{Binding Definition.Ref}">
+                <RadioButton.IsChecked>
+                    <Binding Path="TextValue" Converter="{StaticResource StringEqualsConverter}" ConverterParameter="yes" />
+                </RadioButton.IsChecked>
+            </RadioButton>
+            <RadioButton Style="{StaticResource TripletToggleStyle}" Content="Non" GroupName="{Binding Definition.Ref}">
+                <RadioButton.IsChecked>
+                    <Binding Path="TextValue" Converter="{StaticResource StringEqualsConverter}" ConverterParameter="no" />
+                </RadioButton.IsChecked>
+            </RadioButton>
+            <RadioButton Style="{StaticResource TripletToggleStyle}" Content="Information indisponible" GroupName="{Binding Definition.Ref}">
+                <RadioButton.IsChecked>
+                    <Binding Path="TextValue" Converter="{StaticResource StringEqualsConverter}" ConverterParameter="information_not_available" />
+                </RadioButton.IsChecked>
+            </RadioButton>
+        </StackPanel>
+    </DataTemplate>
+
+    <DataTemplate x:Key="ActualEstimateTripleEditorTemplate">
+        <StackPanel>
+            <TextBlock Text="Clients" FontSize="11.5" Foreground="{StaticResource MutedBrush}" Margin="0,0,0,4" />
+            <ComboBox Style="{StaticResource CtrlComboBoxStyle}" ItemContainerStyle="{StaticResource CtrlComboBoxItemStyle}" Margin="0,0,0,10"
+                      ItemsSource="{x:Static vm:FieldViewModel.ActualEstimateDisplayOptions}">
+                <ComboBox.SelectedItem>
+                    <Binding Path="ClientsAnswer" Converter="{StaticResource ActualEstimateAnswerConverter}" ConverterParameter="clients" />
+                </ComboBox.SelectedItem>
+            </ComboBox>
+
+            <TextBlock Text="Transactions" FontSize="11.5" Foreground="{StaticResource MutedBrush}" Margin="0,0,0,4" />
+            <ComboBox Style="{StaticResource CtrlComboBoxStyle}" ItemContainerStyle="{StaticResource CtrlComboBoxItemStyle}" Margin="0,0,0,10"
+                      ItemsSource="{x:Static vm:FieldViewModel.ActualEstimateDisplayOptions}">
+                <ComboBox.SelectedItem>
+                    <Binding Path="TransactionsAnswer" Converter="{StaticResource ActualEstimateAnswerConverter}" ConverterParameter="transactions" />
+                </ComboBox.SelectedItem>
+            </ComboBox>
+
+            <TextBlock Text="Contreparties financières" FontSize="11.5" Foreground="{StaticResource MutedBrush}" Margin="0,0,0,4" />
+            <ComboBox Style="{StaticResource CtrlComboBoxStyle}" ItemContainerStyle="{StaticResource CtrlComboBoxItemStyle}"
+                      ItemsSource="{x:Static vm:FieldViewModel.ActualEstimateDisplayOptions}">
+                <ComboBox.SelectedItem>
+                    <Binding Path="FinancialCounterpartsAnswer" Converter="{StaticResource ActualEstimateAnswerConverter}" ConverterParameter="financialCounterparts" />
+                </ComboBox.SelectedItem>
+            </ComboBox>
+        </StackPanel>
+    </DataTemplate>
+
+    <!-- ===================== Field row (header common to all types + selected editor) ===================== -->
+    <DataTemplate x:Key="FieldRowTemplate">
+        <Border Padding="0,13" BorderBrush="{StaticResource Line2Brush}" BorderThickness="0,0,0,1"
+                Visibility="{Binding IsSearchVisible, Converter={StaticResource BoolToVisibilityConverter}}">
+            <StackPanel>
+                <DockPanel Margin="0,0,0,7" LastChildFill="False">
+                    <Border Style="{StaticResource RefBadgeStyle}" VerticalAlignment="Center" DockPanel.Dock="Left">
+                        <TextBlock Style="{StaticResource RefBadgeTextStyle}" Text="{Binding Definition.Ref}" />
+                    </Border>
+                    <TextBlock Style="{StaticResource FieldLabelStyle}" Text="{Binding Definition.LabelFr}"
+                               Margin="8,0,0,0" VerticalAlignment="Center" DockPanel.Dock="Left" />
+                    <TextBlock Style="{StaticResource RequiredMarkStyle}" Text="*" VerticalAlignment="Center" DockPanel.Dock="Left"
+                               Visibility="{Binding IsRequired, Converter={StaticResource BoolToVisibilityConverter}}" />
+                    <Button DockPanel.Dock="Right" Style="{StaticResource HelpButtonStyle}"
+                            Command="{Binding DataContext.ShowHelpCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                            CommandParameter="{Binding}" />
+                </DockPanel>
+
+                <ContentPresenter Content="{Binding}" ContentTemplateSelector="{StaticResource FieldEditorSelector}" />
+
+                <TextBlock Style="{StaticResource ErrorMessageStyle}" Text="{Binding ErrorMessage}"
+                           Visibility="{Binding IsError, Converter={StaticResource BoolToVisibilityConverter}}" />
+
+                <TextBlock Style="{StaticResource ErrorMessageStyle}" Text="{Binding WarningMessage}"
+                           Visibility="{Binding WarningMessage, Converter={StaticResource NotEmptyToVisibilityConverter}}" />
+            </StackPanel>
+        </Border>
+    </DataTemplate>
+
+</ResourceDictionary>

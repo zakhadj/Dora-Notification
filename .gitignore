@@ -1,0 +1,11 @@
+bin/
+obj/
+publish/
+*.user
+.vs/
+
+# Local development / tooling artifacts — excluded from the public repository
+.claude/
+reference/
+DoraIncidentNotification.Tests/
+installer/Output/

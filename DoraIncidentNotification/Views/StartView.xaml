@@ -1,0 +1,121 @@
+<UserControl x:Class="DoraIncidentNotification.Views.StartView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" d:DesignWidth="1280" d:DesignHeight="800"
+             AllowDrop="True" Drop="OnDrop" DragOver="OnDragOver">
+    <Grid>
+        <Grid.Background>
+            <RadialGradientBrush Center="0.5,-0.1" RadiusX="0.9" RadiusY="0.6">
+                <GradientStop Color="#16294A" Offset="0" />
+                <GradientStop Color="#0B1730" Offset="0.65" />
+            </RadialGradientBrush>
+        </Grid.Background>
+
+        <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" MaxWidth="800" Margin="32,32,32,90">
+
+            <StackPanel HorizontalAlignment="Center" Margin="0,0,0,6">
+                <Image Source="pack://application:,,,/Resources/AppIconHome.png" Width="156" Height="154"
+                       HorizontalAlignment="Center" Margin="0,0,0,14" />
+                <TextBlock Text="DORA INCIDENT NOTIFICATION" HorizontalAlignment="Center"
+                           FontSize="13" Foreground="#AAB9D6" FontWeight="Medium" />
+            </StackPanel>
+
+            <TextBlock Text="Notification d'incident majeur TIC" FontSize="30" FontWeight="SemiBold"
+                       Foreground="White" HorizontalAlignment="Center" Margin="0,18,0,6" />
+
+            <TextBlock TextAlignment="Center" Foreground="#9FB0CF" FontSize="14.5" TextWrapping="Wrap"
+                       MaxWidth="560" HorizontalAlignment="Center" Margin="0,0,0,36">
+                Génère des fichiers de notification conformes au schéma ACPR v1.3 (Règlement
+                d'exécution UE 2025/302). Notification initiale, rapport intermédiaire et rapport final.
+                Exporte également au format XLSX (template AMF v1.2).
+            </TextBlock>
+
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="18" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+
+                <Border Grid.Column="0" CornerRadius="14" Cursor="Hand" MouseLeftButtonUp="OnNewClick" Padding="24">
+                    <Border.Background>
+                        <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                            <GradientStop Color="#382D6CDF" Offset="0" />
+                            <GradientStop Color="#1A1B4FB0" Offset="1" />
+                        </LinearGradientBrush>
+                    </Border.Background>
+                    <Border.BorderBrush>
+                        <SolidColorBrush Color="#732D6CDF" />
+                    </Border.BorderBrush>
+                    <Border.BorderThickness>1</Border.BorderThickness>
+                    <StackPanel>
+                        <Border Width="38" Height="38" CornerRadius="9" Background="#2D6CDF" Margin="0,0,0,16">
+                            <TextBlock Text="+" FontSize="20" Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Border>
+                        <TextBlock Text="Créer une notification initiale" FontSize="17" FontWeight="SemiBold" Foreground="White" Margin="0,0,0,6" />
+                        <TextBlock Text="Démarre un nouveau dossier d'incident à partir d'un modèle vierge."
+                                   FontSize="13" Foreground="#9FB0CF" TextWrapping="Wrap" />
+                    </StackPanel>
+                </Border>
+
+                <Border Grid.Column="2" CornerRadius="14" Padding="24" Background="#09FFFFFF" BorderBrush="#1AFFFFFF" BorderThickness="1">
+                    <StackPanel>
+                        <Border Width="38" Height="38" CornerRadius="9" Background="#282D6CDF" Margin="0,0,0,16">
+                            <TextBlock Text="&#8635;" FontSize="17" Foreground="#9CC0FF" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Border>
+                        <TextBlock Text="Reprendre une notification en cours" FontSize="17" FontWeight="SemiBold" Foreground="White" Margin="0,0,0,6" TextWrapping="Wrap" />
+                        <TextBlock Text="Charge un fichier JSON existant pour poursuivre la déclaration."
+                                   FontSize="13" Foreground="#9FB0CF" TextWrapping="Wrap" Margin="0,0,0,14" />
+
+                        <Border x:Name="DropZoneBorder" BorderBrush="#38FFFFFF" BorderThickness="1.5" CornerRadius="10"
+                                Padding="14" Cursor="Hand" MouseLeftButtonUp="OnBrowseClick">
+                            <Border.Style>
+                                <Style TargetType="Border">
+                                    <Style.Triggers>
+                                        <Trigger Property="IsMouseOver" Value="True">
+                                            <Setter Property="BorderBrush">
+                                                <Setter.Value>
+                                                    <SolidColorBrush Color="#9CC0FF" />
+                                                </Setter.Value>
+                                            </Setter>
+                                        </Trigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </Border.Style>
+                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                                <TextBlock Text="&#8595;" Foreground="#9FB0CF" Margin="0,0,8,0" FontSize="13" />
+                                <TextBlock Foreground="#9FB0CF" FontSize="12.5">
+                                    <Run Text="Glisse un fichier ici ou " />
+                                    <Run Text="parcourir" FontFamily="{StaticResource PlexMonoFamily}" Foreground="#CDD9EE" />
+                                </TextBlock>
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+                </Border>
+            </Grid>
+
+            <TextBlock Text="{Binding LoadError}" Foreground="#F1AEAB" FontSize="12.5" HorizontalAlignment="Center"
+                       Margin="0,16,0,0" TextWrapping="Wrap" MaxWidth="600" TextAlignment="Center"
+                       Visibility="{Binding LoadError, Converter={StaticResource NotEmptyToVisibilityConverter}}" />
+
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,34,0,0">
+                <TextBlock Text="EU data residency" Foreground="#71839F" FontSize="12" />
+                <Ellipse Width="4" Height="4" Fill="#3C4F72" Margin="18,0,18,0" VerticalAlignment="Center" />
+                <TextBlock Text="Hors-ligne, aucune donnée transmise" Foreground="#71839F" FontSize="12" />
+                <Ellipse Width="4" Height="4" Fill="#3C4F72" Margin="18,0,18,0" VerticalAlignment="Center" />
+                <TextBlock Text="schema IR-1.3.0" Foreground="#71839F" FontSize="12" FontFamily="{StaticResource PlexMonoFamily}" />
+                <Ellipse Width="4" Height="4" Fill="#3C4F72" Margin="18,0,18,0" VerticalAlignment="Center" />
+                <TextBlock Text="template AMF v1.2" Foreground="#71839F" FontSize="12" FontFamily="{StaticResource PlexMonoFamily}" />
+            </StackPanel>
+        </StackPanel>
+
+        <TextBlock VerticalAlignment="Bottom" HorizontalAlignment="Center" TextAlignment="Center"
+                   MaxWidth="760" Margin="32,0,32,18" TextWrapping="Wrap" FontSize="10.5" LineHeight="15" Foreground="#5A6E94">
+            <Run Text="Avertissement et limitation de responsabilité" FontWeight="Bold" />
+            <LineBreak />
+            <Run Text="Cette application est fournie « en l'état » et « selon disponibilité », sans garantie d'aucune sorte, expresse ou implicite, notamment sans garantie d'exactitude, de fiabilité, de complétude ou d'adéquation à un usage particulier. L'utilisateur est seul responsable de la vérification du contenu et de la conformité réglementaire des fichiers générés par cet outil avant toute transmission à l'autorité compétente. En aucun cas l'auteur ne pourra être tenu responsable des conséquences directes ou indirectes résultant de l'utilisation de cette application, y compris en cas d'erreur, d'omission, de non-conformité au règlement DORA ou de tout autre dommage. Aucun support technique, correctif ou mise à jour n'est garanti dans le cadre de l'utilisation de cet outil." />
+        </TextBlock>
+    </Grid>
+</UserControl>
